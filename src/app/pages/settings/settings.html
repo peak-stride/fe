@@ -1,0 +1,90 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex items-center gap-4">
+        <a routerLink="/chats" class="text-gray-500 hover:text-gray-700 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+        </a>
+        <h1 class="text-xl font-semibold text-gray-900">Settings</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    @if (userProfileStore.isLoading()) {
+      <div class="flex justify-center py-12">
+        <svg class="animate-spin h-8 w-8 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+    } @else if (userProfileStore.error()) {
+      <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+        <p class="text-red-700">{{ userProfileStore.error() }}</p>
+        <button
+          (click)="userProfileStore.loadProfile()"
+          class="mt-2 text-sm text-red-600 hover:text-red-800 underline"
+        >
+          Try again
+        </button>
+      </div>
+    } @else {
+      <!-- Gemini Section -->
+      <section class="bg-white rounded-lg border border-gray-200 shadow-sm">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-medium text-gray-900">Gemini</h2>
+          <p class="mt-1 text-sm text-gray-500">Configure your Gemini AI integration settings.</p>
+        </div>
+
+        <div class="px-6 py-4">
+          <div class="max-w-xl">
+            <label for="gemini-api-key" class="block text-sm font-medium text-gray-700">
+              Gemini API Key
+            </label>
+            <p class="mt-1 text-sm text-gray-500">
+              Enter your Gemini API key to enable AI-powered coaching features.
+            </p>
+            <div class="mt-2">
+              <input
+                type="text"
+                id="gemini-api-key"
+                [ngModel]="geminiApiKey()"
+                (ngModelChange)="geminiApiKey.set($event)"
+                placeholder="Enter your Gemini API key"
+                class="block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 sm:text-sm px-3 py-2 border"
+              />
+            </div>
+
+            @if (userProfileStore.updateError()) {
+              <p class="mt-2 text-sm text-red-600">{{ userProfileStore.updateError() }}</p>
+            }
+
+            @if (hasChanges()) {
+              <div class="mt-4">
+                <button
+                  (click)="saveGeminiApiKey()"
+                  [disabled]="userProfileStore.isUpdating()"
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-md transition-colors"
+                >
+                  @if (userProfileStore.isUpdating()) {
+                    <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Saving...
+                  } @else {
+                    Save
+                  }
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+    }
+  </main>
+</div>

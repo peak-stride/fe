@@ -1,0 +1,153 @@
+<div class="flex h-screen w-full bg-gray-50 overflow-hidden">
+
+  <aside class="w-64 flex flex-col bg-slate-950 border-r border-slate-900 text-slate-300">
+
+    <div class="h-16 flex items-center px-6 bg-slate-950 border-b border-slate-900 shrink-0">
+      <a routerLink="/chats" class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+        <svg class="h-8 w-auto" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(50, 0) scale(0.8)">
+            <path d="M187.5 30 L125 100 L140 100 L187.5 50 L235 120 L250 110 L187.5 30 Z" fill="#ffffff"
+                  stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M100 130 Q 200 130 350 180" stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M90 155 Q 200 155 340 195" stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M120 180 Q 210 180 320 210" stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <g transform="translate(60, 160)">
+              <path d="M0 0 Q 5 -5 10 0 T 20 0" stroke="#ffffff" stroke-width="3" fill="none"/>
+              <path d="M0 10 Q 5 5 10 10 T 20 10" stroke="#ffffff" stroke-width="3" fill="none"/>
+              <circle cx="25" cy="5" r="3" fill="#ffffff"/>
+            </g>
+            <g transform="translate(130, 155)">
+              <circle cx="0" cy="10" r="8" stroke="#ffffff" stroke-width="3" fill="none"/>
+              <circle cx="30" cy="10" r="8" stroke="#ffffff" stroke-width="3" fill="none"/>
+              <path d="M0 10 L 12 0 L 25 0 L 30 10" stroke="#ffffff" stroke-width="3" fill="none"/>
+              <path d="M12 0 L 10 10" stroke="#ffffff" stroke-width="3"/>
+            </g>
+          </g>
+          <text x="135" y="230" font-family="Arial, sans-serif" font-weight="900" font-size="48" fill="#FFFFFF"
+                letter-spacing="-1" style="display: none;">PeakStride
+          </text>
+        </svg>
+        <span class="font-bold text-lg text-white tracking-tight">PeakStride</span>
+      </a>
+    </div>
+
+    <div class="p-4 shrink-0">
+      <button
+        (click)="createNewChat()"
+        [disabled]="isCreating()"
+        class="w-full flex items-center justify-center gap-2 bg-[#fc4c02] hover:bg-[#e34402] disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 rounded-md text-sm font-medium transition-colors shadow-sm ring-1 ring-orange-600 ring-offset-1 ring-offset-slate-950"
+      >
+        @if (isCreating()) {
+          <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Creating...
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          New Coaching Session
+        }
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-2 space-y-1">
+
+      <div class="px-3 py-2">
+        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          History
+        </h3>
+      </div>
+
+      @if (isLoading()) {
+        <div class="px-3 py-4 flex justify-center">
+          <svg class="animate-spin h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </div>
+      } @else if (error()) {
+        <div class="px-3 py-4 text-center">
+          <p class="text-xs text-red-400 mb-2">{{ error() }}</p>
+          <button
+            (click)="loadChats()"
+            class="text-xs text-orange-500 hover:text-orange-400 underline"
+          >
+            Try again
+          </button>
+        </div>
+      } @else {
+        @for (chat of chats(); track chat.id) {
+          <a
+            [routerLink]="['/chats', chat.id]"
+            routerLinkActive="bg-slate-800 text-white border-l-2 border-orange-500"
+            [routerLinkActiveOptions]="{exact: true}"
+            class="group flex items-center px-3 py-2 text-sm font-medium rounded-r-md cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800 transition-all border-l-2 border-transparent"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 class="h-5 w-5 mr-3 text-slate-500 group-hover:text-slate-300 group-[.bg-slate-800]:text-orange-500"
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+            </svg>
+            <span class="truncate">
+              {{ chat.title || 'Untitled Session' }}
+            </span>
+          </a>
+        } @empty {
+          <div class="px-3 py-4 text-center">
+            <p class="text-xs text-slate-600">No sessions yet.</p>
+          </div>
+        }
+      }
+
+    </nav>
+
+    <div class="border-t border-slate-900 p-4 shrink-0">
+      <div class="flex items-center gap-3 w-full">
+        @if (userProfileStore.profileImage()) {
+          <img
+            [src]="userProfileStore.profileImage()"
+            alt="Profile"
+            class="h-9 w-9 rounded-full border border-slate-700 object-cover"
+          />
+        } @else {
+          <div
+            class="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-orange-500 font-bold border border-slate-700">
+            {{ userProfileStore.firstName() ? userProfileStore.firstName()![0].toUpperCase() : 'U' }}
+          </div>
+        }
+        <div class="flex-1 min-w-0">
+          @if (userProfileStore.isLoading()) {
+            <div class="h-4 w-20 bg-slate-700 rounded animate-pulse"></div>
+          } @else {
+            <p class="text-sm font-medium text-white truncate">
+              {{ userProfileStore.firstName() || 'User' }}
+            </p>
+          }
+        </div>
+        <a routerLink="/settings" class="text-slate-500 hover:text-white transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col min-w-0 bg-white relative">
+    @if (isLoading()) {
+      <div class="flex-1 flex items-center justify-center">
+        <svg class="animate-spin h-8 w-8 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+    } @else {
+      <router-outlet></router-outlet>
+    }
+  </main>
+</div>

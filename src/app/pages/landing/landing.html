@@ -1,0 +1,61 @@
+<div class="min-h-screen bg-gradient-to-b from-sky-300 via-white to-orange-400 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <h2 class="mt-6 text-center text-4xl font-extrabold text-gray-900 tracking-tight">
+      PeakStride
+    </h2>
+    <p class="mt-2 text-center text-lg text-gray-700">
+      AI-Powered Triathlon Coaching
+    </p>
+  </div>
+
+  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="bg-white py-8 px-4 shadow-xl sm:rounded-lg sm:px-10 border border-gray-100">
+
+      <div class="space-y-6 mb-8">
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-md">
+          <div class="flex">
+            <div class="ml-3">
+              <p class="text-sm text-blue-700">
+                <span class="font-bold">Personalized Plans:</span>
+                Sync your recent activities to get training schedules adapted to your actual fitness level.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-gray-500 text-center text-sm leading-relaxed">
+          To start your journey, we need access to your activity history.
+          We use this data to tailor nutrition and workout advice specifically for you.
+        </p>
+      </div>
+
+      <div>
+        <a
+          [href]="stravaOauthUrl()"
+          class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#fc4c02] hover:bg-[#e34402] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 transition-colors duration-200"
+        >
+          <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
+          </svg>
+          Login with Strava
+        </a>
+      </div>
+
+      <div class="mt-6">
+        <div class="relative">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-300"></div>
+          </div>
+          <div class="relative flex justify-center text-sm">
+                <span class="px-2 bg-white text-gray-500">
+                  Secure OAuth 2.0 Connection
+                </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

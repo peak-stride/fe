@@ -1,0 +1,65 @@
+<svg width="400" height="250" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(50, 0) scale(0.8)">
+
+    <path
+      d="M187.5 30 L125 100 L140 100 L187.5 50 L235 120 L250 110 L187.5 30 Z"
+      fill="#020617"
+      stroke="#020617"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M100 130 Q 200 130 350 180"
+      stroke="#020617"
+      stroke-width="12"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <path
+      d="M90 155 Q 200 155 340 195"
+      stroke="#020617"
+      stroke-width="12"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <path
+      d="M120 180 Q 210 180 320 210"
+      stroke="#020617"
+      stroke-width="12"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    <g transform="translate(60, 160)">
+      <path d="M0 0 Q 5 -5 10 0 T 20 0" stroke="#020617" stroke-width="3" fill="none"/>
+      <path d="M0 10 Q 5 5 10 10 T 20 10" stroke="#020617" stroke-width="3" fill="none"/>
+      <circle cx="25" cy="5" r="3" fill="#020617" />
+    </g>
+
+    <g transform="translate(130, 155)">
+      <circle cx="0" cy="10" r="8" stroke="#020617" stroke-width="3" fill="none"/> <circle cx="30" cy="10" r="8" stroke="#020617" stroke-width="3" fill="none"/> <path d="M0 10 L 12 0 L 25 0 L 30 10" stroke="#020617" stroke-width="3" fill="none" /> <path d="M12 0 L 10 10" stroke="#020617" stroke-width="3" /> </g>
+
+  </g>
+
+  <text
+    x="135"
+    y="230"
+    font-family="Arial, sans-serif"
+    font-weight="900"
+    font-size="48"
+    fill="#FFFFFF"
+    letter-spacing="-1"
+  >Peak</text>
+
+  <text
+    x="252"
+    y="230"
+    font-family="Arial, sans-serif"
+    font-weight="900"
+    font-size="48"
+    fill="#020617"
+    letter-spacing="-1"
+  >Stride</text>
+
+</svg>
